@@ -1,17 +1,11 @@
-alp = "abcdefghijklmnopqrstuvqxyz"
+alp = "abcdefghijklmnopqrstuvwxyz"
 
-def clean(txt, capitals=False) -> str: # unoptimised
-    msg = ""
-    for c in txt:
-        if c.isalpha():
-            if capitals:
-                msg += c
-            else:
-                msg += c.lower()
-    
-    return msg
+def clean(txt) -> str:
+    return "".join([c.lower() 
+    for c in txt 
+    if c.isalpha()])
 
-def reformat(new, src, capitals=True) -> str: # unoptimised
+def refmt(new, src) -> str: # change this one up
     msg = ""
     i=0
     for c in new:
@@ -19,10 +13,24 @@ def reformat(new, src, capitals=True) -> str: # unoptimised
             msg += src[i]
             i+=1
 
-        if capitals and src[i].isupper():
+        if src[i].isupper():
             msg += c.upper()
         else:
             msg += c.lower()
         i+=1
 
     return msg
+     
+def num_key(key):
+    return [ord(c) - ord('a') for c in key]
+
+def fread(path):
+    with open(path) as file:
+        return file.read()
+
+def fwrite(path, txt):
+    with open(path, "w") as file:
+        file.write(txt)
+
+# punctuation detector?
+# output preview?

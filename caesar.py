@@ -1,12 +1,11 @@
 import helper as h
 import analysis as a
 
-
-def caesar(txt, key, capitals=False) -> str: #unoptimised, unfinished
+def caesar(txt, key) -> str:
     # todo check key format - must be builtinto this caesar function - accept both chr and int input as the key
-    return a.shift(txt, key, capitals)
+    return a.shift(txt, key)
 
 
-x = "Intro: B (Keyword Substitution Cipher, Key: Prism)"
-print(h.clean(x))
-print(h.reformat(caesar(h.clean(x), 1), x))
+data = "Intro: B (Keyword Substitution Cipher, Key: Prism)"
+print(h.clean(data))
+print(h.refmt(caesar(h.clean(data), 1), data))
